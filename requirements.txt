@@ -1,10 +1,5 @@
 opencv-python
-pyzbar
-Pillow
-requests
-pandas
 numpy
-streamlit
+requests
 python-dotenv
-dnspython
 tldextract

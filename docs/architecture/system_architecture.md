@@ -1,90 +1,28 @@
 # AI-QShield System Architecture
 
-## 1. Input Layer
+## Implemented
 
-The system accepts:
+| Layer | Module | Responsibility |
+|---|---|---|
+| Pipeline | `src/qr_engine/analysis_pipeline.py` | Coordinates the analysis steps |
+| QR intelligence | `src/qr_engine/qr_decoder.py` | Decodes images, classifies content, measures geometry |
+| Image forensics | `src/qr_forensics/` | Sharpness, contrast and finder-region measurements |
+| URL intelligence | `src/url_engine/url_analyzer.py` | Structural and keyword indicators |
+| Redirect intelligence (opt-in) | `src/redirect_engine/redirect_analyzer.py` | Redirect chain and destination checks |
+| Threat intelligence (opt-in) | `src/threat_intel/threat_intel_client.py` | VirusTotal domain reputation |
+| Risk scoring | `src/risk_engine/` | 0–100 heuristic score and severity guidance |
+| Attack fingerprinting | `src/attack_fingerprint/attack_fingerprinter.py` | Named patterns and evidence correlation |
+| Reporting | `src/report_engine/risk_report.py` | Explainable investigator report |
 
-- QR image
-- Camera input
+## Implemented, not yet connected
 
-## 2. QR Intelligence Layer
+- **Domain intelligence** (`src/domain_engine/domain_analyzer.py`): registrable
+  domain, public suffix, punycode, subdomain and hyphen indicators.
 
-Responsible for:
+## Planned
 
-- QR detection
-- QR decoding
-- Content extraction
-- Input validation
-
-## 3. URL Intelligence Layer
-
-Analyzes:
-
-- URL structure
-- URL length
-- HTTPS
-- IP-based URLs
-- Subdomains
-- Keywords
-- Obfuscation
-- Entropy
-
-## 4. Domain Intelligence Layer
-
-Analyzes domain-related security signals.
-
-## 5. Redirect Intelligence Layer
-
-Analyzes:
-
-- Redirect count
-- Redirect chain
-- Destination changes
-- Final destination
-
-## 6. Behavioral Analysis Layer
-
-Analyzes suspicious characteristics such as:
-
-- Obfuscation
-- Encoding
-- Entropy
-- Suspicious parameters
-- Domain behavior
-- Redirect behavior
-- Impersonation patterns
-
-## 7. Threat Intelligence Layer
-
-Checks known security indicators and reputation information.
-
-## 8. Risk Fusion Layer
-
-Combines security signals and produces a risk score from 0–100.
-
-## 9. Attack Fingerprinting Layer
-
-Identifies characteristics of likely quishing attacks.
-
-## 10. Explainability Layer
-
-Explains why the QR-linked content was classified as risky.
-
-## 11. Response Layer
-
-Provides:
-
-- Warning
-- Evidence preservation
-- Reporting
-
-## 12. SOC Dashboard
-
-Displays:
-
-- Risk score
-- Attack type
-- Scan history
-- Trends
-- Evidence
-- Reports
+- **Input:** camera capture
+- **Behavioral analysis:** encoding, entropy, suspicious parameters and
+  impersonation patterns
+- **Response:** warnings and evidence preservation
+- **SOC dashboard:** scan history, trends, evidence and reports
